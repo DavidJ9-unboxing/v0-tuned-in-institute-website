@@ -14,6 +14,7 @@ import { PageHero } from '@/components/site/page-hero'
 import { SectionLabel } from '@/components/site/section-label'
 import { SearchBar } from '@/components/site/search-bar'
 import { FeaturedGrid } from '@/components/site/featured-grid'
+import { TestingResources } from '@/components/site/testing-resources'
 import { getCurrentUser } from '@/lib/session'
 import { getFeaturedLessons } from '@/lib/content'
 
@@ -90,6 +91,8 @@ export default async function ResourcesPage() {
           </div>
         </div>
       </section>
+
+      <TestingResources />
 
       {/* Featured resources */}
       {featured.length > 0 && (
