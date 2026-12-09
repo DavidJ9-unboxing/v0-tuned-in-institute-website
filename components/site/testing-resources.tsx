@@ -1,4 +1,4 @@
-import { ArrowUpRight, Play, Users } from 'lucide-react'
+import { ArrowUpRight, MapPin, Play, Users } from 'lucide-react'
 import { SectionLabel } from '@/components/site/section-label'
 
 const VIDEO_ID = 'JnenX5o8tzU'
@@ -89,6 +89,21 @@ export function TestingResources() {
             </a>
           </article>
         </div>
+
+        <aside className="mt-6 flex flex-col gap-4 rounded-xl border border-stone bg-card p-7 sm:flex-row sm:items-center sm:gap-6">
+          <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-sage-light text-deep-teal">
+            <MapPin className="size-5" aria-hidden="true" />
+          </div>
+          <div className="flex flex-col gap-1">
+            <h3 className="font-serif text-lg font-semibold text-deep-teal text-balance">
+              Looking for testing closer to home?
+            </h3>
+            <p className="font-serif text-[15px] leading-relaxed text-charcoal/80 text-pretty">
+              We also keep referrals for local testing in each city and state we serve. Talk with
+              your therapist and they&apos;ll connect you with trusted providers near you.
+            </p>
+          </div>
+        </aside>
       </div>
     </section>
   )
