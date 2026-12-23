@@ -14,6 +14,7 @@ import { PageHero } from '@/components/site/page-hero'
 import { SectionLabel } from '@/components/site/section-label'
 import { SearchBar } from '@/components/site/search-bar'
 import { FeaturedGrid } from '@/components/site/featured-grid'
+import { TestingResources } from '@/components/site/testing-resources'
 import { getCurrentUser } from '@/lib/session'
 import { getFeaturedLessons } from '@/lib/content'
 
@@ -57,6 +58,36 @@ export default async function ResourcesPage() {
         </div>
       </section>
 
+      {/* Free public guide */}
+      <section className="border-b border-stone bg-paper">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+          <Link
+            href="/guides/talking-to-kids-about-hard-news"
+            className="group flex flex-col gap-4 rounded-xl border border-stone bg-card p-7 transition-all hover:border-deep-teal/40 hover:shadow-[0_12px_32px_-20px_rgba(27,80,90,0.45)] md:flex-row md:items-center md:justify-between"
+          >
+            <div>
+              <p className="font-sans text-xs font-semibold uppercase tracking-widest text-sage-deep">
+                Free guide for families
+              </p>
+              <h2 className="mt-2 font-serif text-2xl font-semibold text-deep-teal text-balance">
+                How to talk to your kids about traumatic events in the news
+              </h2>
+              <p className="mt-2 max-w-2xl font-serif text-[15px] leading-relaxed text-charcoal/80">
+                Age-by-age scripts for ages 2 to 18, plus how to handle what they see on social
+                media.
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 font-sans text-sm font-semibold text-deep-teal">
+              Read the guide
+              <ArrowRight
+                className="size-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </Link>
+        </div>
+      </section>
+
       {/* Resource types */}
       <section className="bg-off-white">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
@@ -90,6 +121,8 @@ export default async function ResourcesPage() {
           </div>
         </div>
       </section>
+
+      <TestingResources />
 
       {/* Featured resources */}
       {featured.length > 0 && (

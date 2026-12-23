@@ -150,6 +150,17 @@ export const groupInterest = pgTable('group_interest', {
   createdAt: timestamp('createdAt').notNull().defaultNow(),
 })
 
+// Drop-in RSVPs for the weekly Parenting Pods. One row per family per session
+// date. `pod` is a key from POD_SESSIONS; `sessionDate` is YYYY-MM-DD (MT).
+export const podRsvp = pgTable('pod_rsvp', {
+  id: serial('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull(),
+  pod: text('pod').notNull(),
+  sessionDate: text('sessionDate').notNull(),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+})
+
 // Admin-curated featured content shown on the public resources page. Each row
 // points to a lesson and can override its presentation with a custom headline
 // and blurb. `position` controls display order.

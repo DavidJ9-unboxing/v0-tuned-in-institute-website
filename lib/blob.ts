@@ -13,7 +13,9 @@ export async function signBlobUrl(
   { download = false }: { download?: boolean } = {},
 ): Promise<string> {
   // The pathname within the store, e.g. "teen-parenting-course/m1.pdf".
-  const pathname = new URL(blobUrl).pathname.replace(/^\/+/, '')
+  // Decoded because uploads with spaces are stored as %20 in the URL, and the
+  // signature must match the real pathname or Blob returns 403.
+  const pathname = decodeURIComponent(new URL(blobUrl).pathname.replace(/^\/+/, ''))
 
   // Short-lived delegation scoped to read this one object.
   const validUntil = Date.now() + 10 * 60 * 1000 // 10 minutes

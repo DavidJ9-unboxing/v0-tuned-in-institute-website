@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
-import { desc } from 'drizzle-orm'
+import { asc, desc, gte } from 'drizzle-orm'
 import { db } from '@/lib/db'
-import { groupInterest } from '@/lib/db/schema'
+import { groupInterest, podRsvp } from '@/lib/db/schema'
 import { requireStaff } from '@/lib/session'
 import { GROUP_TYPES, type GroupType } from '@/lib/groups'
+import { POD_KEYS, POD_SESSIONS, formatSessionDate, upcomingDates } from '@/lib/pod-sessions'
 
 export const metadata: Metadata = {
   title: 'Pod sign-ups',
@@ -15,6 +16,22 @@ const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 export default async function GroupSignupsPage() {
   await requireStaff()
   const rows = await db.select().from(groupInterest).orderBy(desc(groupInterest.createdAt))
+
+  const earliest = POD_KEYS.map((k) => upcomingDates(k, 1)[0]).sort()[0]
+  const rsvps = await db
+    .select()
+    .from(podRsvp)
+    .where(gte(podRsvp.sessionDate, earliest))
+    .orderBy(asc(podRsvp.sessionDate), asc(podRsvp.name))
+
+  const pods = POD_KEYS.map((key) => ({
+    key,
+    ...POD_SESSIONS[key],
+    sessions: upcomingDates(key).map((date) => ({
+      date,
+      people: rsvps.filter((r) => r.pod === key && r.sessionDate === date),
+    })),
+  }))
 
   const groups = (Object.keys(GROUP_TYPES) as GroupType[]).map((type) => ({
     type,
@@ -31,6 +48,46 @@ export default async function GroupSignupsPage() {
           Each new sign-up is also emailed to pod@rootedrhythm.com and Sophie.
         </p>
       </header>
+
+      <section aria-labelledby="h-rsvps" className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1 border-b border-border pb-2">
+          <h2 id="h-rsvps" className="font-serif text-xl font-semibold text-deep-teal">
+            Drop-in Parenting Pod RSVPs
+          </h2>
+          <p className="font-sans text-sm text-charcoal/65">
+            Families RSVP at <span className="font-medium text-charcoal">/pods</span>. Share that
+            link in your emails.
+          </p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          {pods.map((p) => (
+            <div key={p.key} className="flex flex-col gap-3">
+              <h3 className="font-sans text-[15px] font-semibold text-charcoal">
+                {p.label}, {p.time}
+              </h3>
+              <ul className="flex flex-col gap-2">
+                {p.sessions.map((s) => (
+                  <li key={s.date} className="rounded-xl border border-border bg-card p-3">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-sans text-sm font-semibold text-deep-teal">
+                        {formatSessionDate(s.date)}
+                      </span>
+                      <span className="font-sans text-xs text-charcoal/60">
+                        {s.people.length} coming
+                      </span>
+                    </div>
+                    {s.people.length > 0 && (
+                      <p className="mt-1 font-sans text-sm text-charcoal/80">
+                        {s.people.map((person) => person.name).join(', ')}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {groups.map((g) => (
         <section key={g.type} aria-labelledby={`h-${g.type}`} className="flex flex-col gap-4">
