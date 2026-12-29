@@ -240,7 +240,11 @@ export default async function HomePage() {
               <p className="mt-4 max-w-md font-serif text-[15px] leading-relaxed text-charcoal/85">
                 The book that started everything — how to understand, support, and raise a sensitive
                 child. Available now in paperback and on Kindle, or read the complete book free with
-                your library access.
+                your library access. Pair it with the{' '}
+                <a href="#workbook" className="font-semibold text-deep-teal underline underline-offset-2">
+                  parent workbook
+                </a>
+                .
               </p>
               <div className="mt-7 flex flex-col items-center gap-3">
                 <Button asChild size="lg" className="font-sans font-semibold">
@@ -427,7 +431,7 @@ export default async function HomePage() {
               </div>
               <div className="flex flex-col items-center sm:items-start">
                 <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-sage-dark">
-                  Companion Workbook · Parents
+                  New · Companion Workbook · Parents
                 </p>
                 <h3 className="mt-3 font-serif text-2xl font-semibold leading-tight text-deep-teal text-balance">
                   The Tuned In Workbook
@@ -438,16 +442,35 @@ export default async function HomePage() {
                 <p className="mt-4 font-serif text-[15px] leading-relaxed text-charcoal/85">
                   Put the ideas from Book One into practice. Guided reflections, exercises, and
                   at-home tools to help you understand your sensitive child and respond with more
-                  calm and confidence — one page at a time.
+                  calm and confidence — one page at a time. Download the free PDF with your library
+                  access, or order a printed copy.
                 </p>
-                <div className="mt-6">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <Button asChild size="lg" className="font-sans font-semibold">
+                    {user ? (
+                      <a
+                        href="https://drive.google.com/file/d/1xkc8NJyLDFRgheGxHuW4HKStWbtNiPJj/view?usp=sharing"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Get the free PDF
+                      </a>
+                    ) : (
+                      <Link href="/sign-in">Sign in for the free PDF</Link>
+                    )}
+                  </Button>
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="border-deep-teal font-sans font-semibold text-deep-teal hover:bg-deep-teal hover:text-off-white"
+                  >
                     <a
                       href="https://www.amazon.com/dp/B0HNJFJ17D"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Buy the Workbook on Amazon
+                      Buy on Amazon
                     </a>
                   </Button>
                 </div>
