@@ -1,4 +1,5 @@
 import { betterAuth } from 'better-auth'
+import { eq } from 'drizzle-orm'
 import { admin } from 'better-auth/plugins'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { db } from '@/lib/db'
@@ -54,6 +55,15 @@ export const auth = betterAuth({
         buttonUrl: url,
         footer: 'If you did not request this, you can safely ignore this email.',
       })
+    },
+    // Completing a reset proves the person controls the inbox. This is what
+    // verifies self-serve Rooted Rhythm team accounts (see app/team/actions.ts),
+    // and lets getCurrentUser grant @rootedrhythm.com accounts admin access.
+    onPasswordReset: async ({ user: resetUser }) => {
+      await db
+        .update(schema.user)
+        .set({ emailVerified: true, mustChangePassword: false })
+        .where(eq(schema.user.id, resetUser.id))
     },
   },
   emailVerification: {
