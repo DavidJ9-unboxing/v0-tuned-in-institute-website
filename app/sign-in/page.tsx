@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { Lock } from 'lucide-react'
@@ -45,7 +46,14 @@ export default async function SignInPage() {
           </p>
         </div>
 
-        <p className="mt-6 text-center font-sans text-xs text-charcoal/50">
+        <p className="mt-6 text-center font-sans text-sm text-charcoal/70">
+          Rooted Rhythm team?{' '}
+          <Link href="/team" className="font-semibold text-deep-teal underline">
+            Set up or reset your account
+          </Link>
+        </p>
+
+        <p className="mt-3 text-center font-sans text-xs text-charcoal/50">
           Need help? Email admin@tunedininstitute.org.
         </p>
       </div>

@@ -422,14 +422,14 @@ export default async function HomePage() {
 
           {/* Companion workbooks */}
           <div id="workbook" className="mt-16 grid scroll-mt-24 gap-8 lg:grid-cols-2">
-            <div className="flex flex-col items-center gap-8 rounded-lg border border-stone bg-off-white p-8 text-center sm:flex-row sm:items-start sm:text-left">
-              <div className="w-full max-w-[160px] shrink-0">
-                <BookCover3D
-                  src="/images/tuned-in-workbook-cover.jpg"
-                  alt="Tuned In: A practical guide for parents of sensitive children, Workbook Companion Series, by Sophie Schauermann, LCSW"
-                />
-              </div>
-              <div className="flex flex-col items-center sm:items-start">
+  <div className="flex min-w-0 flex-col items-center gap-8 rounded-lg border border-stone bg-off-white p-8 text-center sm:flex-row sm:items-start sm:text-left">
+  <div className="w-full max-w-[160px] shrink-0">
+  <BookCover3D
+  src="/images/tuned-in-workbook-cover.jpg"
+  alt="Tuned In: A practical guide for parents of sensitive children, Workbook Companion Series, by Sophie Schauermann, LCSW"
+  />
+  </div>
+  <div className="flex min-w-0 flex-1 flex-col items-center sm:items-start">
                 <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-sage-dark">
                   New · Companion Workbook · Parents
                 </p>
@@ -445,7 +445,7 @@ export default async function HomePage() {
                   calm and confidence — one page at a time. Download the free PDF with your library
                   access, or order a printed copy.
                 </p>
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
                   <Button asChild size="lg" className="font-sans font-semibold">
                     {user ? (
                       <a
@@ -479,15 +479,15 @@ export default async function HomePage() {
 
             <div
               id="adult-workbook"
-              className="flex scroll-mt-24 flex-col items-center gap-8 rounded-lg border border-stone bg-off-white p-8 text-center sm:flex-row sm:items-start sm:text-left"
-            >
-              <div className="w-full max-w-[160px] shrink-0">
-                <BookCover3D
-                  src="/images/tuned-in-adults-workbook-cover.jpg"
-                  alt="Tuned In: Regulation Tools for Adults, An 8-Week Journey to Greater Calm and Connection, by Sophie Schauermann, LCSW"
-                />
-              </div>
-              <div className="flex flex-col items-center sm:items-start">
+  className="flex min-w-0 scroll-mt-24 flex-col items-center gap-8 rounded-lg border border-stone bg-off-white p-8 text-center sm:flex-row sm:items-start sm:text-left"
+  >
+  <div className="w-full max-w-[160px] shrink-0">
+  <BookCover3D
+  src="/images/tuned-in-adults-workbook-cover.jpg"
+  alt="Tuned In: Regulation Tools for Adults, An 8-Week Journey to Greater Calm and Connection, by Sophie Schauermann, LCSW"
+  />
+  </div>
+  <div className="flex min-w-0 flex-1 flex-col items-center sm:items-start">
                 <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-sage-dark">
                   New · Companion Workbook · Adults
                 </p>
@@ -500,16 +500,36 @@ export default async function HomePage() {
                 <p className="mt-4 font-serif text-[15px] leading-relaxed text-charcoal/85">
                   Regulation 101, alongside Book Two. Learn your nervous system&apos;s states, build
                   a personal toolkit, set loving boundaries, and practice rupture and repair — with a
-                  seven-day practice, reflections, and journaling pages in every chapter.
+                  seven-day practice, reflections, and journaling pages in every chapter. Download
+                  the free PDF with your library access, or order a printed copy.
                 </p>
-                <div className="mt-6">
+                <p className="mt-3 rounded-md bg-sage-light/40 px-4 py-3 font-sans text-sm leading-relaxed text-charcoal">
+                  <span className="font-semibold">Writing in it:</span>{' '}the PDF isn&apos;t typeable.
+                  On an iPad, open it in Files, Books, or GoodNotes and fill in the blanks with an
+                  Apple Pencil, or print the pages and write by hand.
+                </p>
+                <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
                   <Button asChild size="lg" className="font-sans font-semibold">
+                    {user ? (
+                      <a href="/api/workbooks/adults" target="_blank" rel="noopener noreferrer">
+                        Get the free PDF
+                      </a>
+                    ) : (
+                      <Link href="/sign-in">Sign in for the free PDF</Link>
+                    )}
+                  </Button>
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="border-deep-teal font-sans font-semibold text-deep-teal hover:bg-deep-teal hover:text-off-white"
+                  >
                     <a
                       href="https://www.amazon.com/dp/B0HSSNCTLM"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Buy the Workbook on Amazon
+                      Buy on Amazon
                     </a>
                   </Button>
                 </div>

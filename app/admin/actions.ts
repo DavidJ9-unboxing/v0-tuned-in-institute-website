@@ -8,7 +8,7 @@ import { hashPassword } from 'better-auth/crypto'
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { account, featured, lesson, section, user } from '@/lib/db/schema'
-import { requireAdmin, requireStaff } from '@/lib/session'
+import { STAFF_EMAIL_DOMAIN, isStaffEmail, requireAdmin, requireStaff } from '@/lib/session'
 import { toEmbedUrl } from '@/lib/video'
 import { sendWelcomeEmail } from '@/lib/email'
 
@@ -101,11 +101,23 @@ export async function createClientAccount(
   const name = String(formData.get('name') ?? '').trim()
   const email = String(formData.get('email') ?? '').trim().toLowerCase()
   const requestedRole = String(formData.get('role') ?? 'client')
+  const staffDomainEmail = isStaffEmail(email)
   // Only admins may create elevated accounts. Therapists always create clients.
-  const role = staff.role === 'admin' && requestedRole === 'admin' ? 'admin' : 'client'
+  // Staff-domain accounts are automatically admins.
+  const role =
+    staff.role === 'admin' && (requestedRole === 'admin' || staffDomainEmail) ? 'admin' : 'client'
 
   if (!name || !email) {
     return { status: 'error', message: 'A name and email are required.' }
+  }
+
+  // A @rootedrhythm.com account becomes an admin, and the creator sees its
+  // temporary password, so only admins may create one.
+  if (staffDomainEmail && staff.role !== 'admin') {
+    return {
+      status: 'error',
+      message: `Only an admin can create @${STAFF_EMAIL_DOMAIN} accounts.`,
+    }
   }
 
   // Auto-generate a temporary password — staff never type one.
@@ -152,10 +164,12 @@ export async function createClientAccount(
 
 export async function changeUserRole(userId: string, role: 'admin' | 'client' | 'therapist') {
   await requireAdmin()
-  await auth.api.setRole({
-    body: { userId, role: role as 'admin' },
-    headers: await headers(),
-  })
+  if (!['admin', 'client', 'therapist'].includes(role)) {
+    throw new Error('Invalid role.')
+  }
+  // Written directly: Better Auth's setRole checks the stored role, which
+  // domain admins may not have yet.
+  await db.update(user).set({ role }).where(eq(user.id, userId))
   revalidatePath('/admin/accounts')
 }
 
