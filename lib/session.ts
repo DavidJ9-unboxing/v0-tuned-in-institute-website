@@ -1,6 +1,9 @@
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { eq } from 'drizzle-orm'
 import { auth } from '@/lib/auth'
+import { db } from '@/lib/db'
+import { user as userTable } from '@/lib/db/schema'
 
 export type SessionUser = {
   id: string
@@ -18,11 +21,20 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
     role?: string
     mustChangePassword?: boolean
   }
+  let role = u.role ?? 'client'
+  // Accounts can only be created by staff (public sign-up is disabled), and only
+  // admins may create staff-domain accounts, so a verified @rootedrhythm.com
+  // account is trusted as an admin. Persist it so the client session and Better
+  // Auth's admin endpoints see the same role.
+  if (role !== 'admin' && u.emailVerified && isStaffEmail(u.email)) {
+    role = 'admin'
+    await db.update(userTable).set({ role: 'admin' }).where(eq(userTable.id, u.id))
+  }
   return {
     id: u.id,
     name: u.name,
     email: u.email,
-    role: u.role ?? 'client',
+    role,
     emailVerified: u.emailVerified,
     mustChangePassword: u.mustChangePassword ?? false,
   }
@@ -48,8 +60,8 @@ export const STAFF_ROLES = ['admin', 'therapist'] as const
 
 /**
  * Rooted Rhythm team members all use a @rootedrhythm.com email, so anyone on
- * that domain automatically gets therapist (client onboarding) access without
- * needing an admin to change their role first.
+ * that domain automatically gets admin access without needing an admin to
+ * change their role first (see getCurrentUser).
  */
 export const STAFF_EMAIL_DOMAIN = 'rootedrhythm.com'
 

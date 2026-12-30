@@ -500,16 +500,36 @@ export default async function HomePage() {
                 <p className="mt-4 font-serif text-[15px] leading-relaxed text-charcoal/85">
                   Regulation 101, alongside Book Two. Learn your nervous system&apos;s states, build
                   a personal toolkit, set loving boundaries, and practice rupture and repair — with a
-                  seven-day practice, reflections, and journaling pages in every chapter.
+                  seven-day practice, reflections, and journaling pages in every chapter. Download
+                  the free PDF with your library access, or order a printed copy.
                 </p>
-                <div className="mt-6">
+                <p className="mt-3 rounded-md bg-sage-light/40 px-4 py-3 font-sans text-sm leading-relaxed text-charcoal">
+                  <span className="font-semibold">Writing in it:</span>{' '}the PDF isn&apos;t typeable.
+                  On an iPad, open it in Files, Books, or GoodNotes and fill in the blanks with an
+                  Apple Pencil, or print the pages and write by hand.
+                </p>
+                <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
                   <Button asChild size="lg" className="font-sans font-semibold">
+                    {user ? (
+                      <a href="/api/workbooks/adults" target="_blank" rel="noopener noreferrer">
+                        Get the free PDF
+                      </a>
+                    ) : (
+                      <Link href="/sign-in">Sign in for the free PDF</Link>
+                    )}
+                  </Button>
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="border-deep-teal font-sans font-semibold text-deep-teal hover:bg-deep-teal hover:text-off-white"
+                  >
                     <a
                       href="https://www.amazon.com/dp/B0HSSNCTLM"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Buy the Workbook on Amazon
+                      Buy on Amazon
                     </a>
                   </Button>
                 </div>
